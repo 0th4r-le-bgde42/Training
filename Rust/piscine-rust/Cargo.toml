@@ -1,0 +1,3 @@
+[workspace]
+resolver = "2"
+members = ["r0[0-8]/ex*", "r09/minigrep"]
