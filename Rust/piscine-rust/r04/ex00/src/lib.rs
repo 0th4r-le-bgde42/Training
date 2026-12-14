@@ -1,7 +1,11 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 use std::collections::HashMap;
 
 pub fn word_count(s: &str) -> HashMap<String, usize> {
-    todo!()
+    let mut dict: HashMap<String, usize> = HashMap::new();
+    for word in s.split_whitespace() {
+        let key = word.to_lowercase();
+        let count = dict.entry(key).or_insert(0);
+        *count += 1;
+    }
+    dict
 }

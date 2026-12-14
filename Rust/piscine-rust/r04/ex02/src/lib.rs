@@ -1,7 +1,11 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 use std::collections::BTreeMap;
 
 pub fn group_by_len(words: &[&str]) -> BTreeMap<usize, Vec<String>> {
-    todo!()
+    let mut res = BTreeMap::new();
+    for word in words {
+        res.entry(word.len())
+            .or_insert_with(Vec::new)
+            .push(word.to_string());
+    }
+    res
 }

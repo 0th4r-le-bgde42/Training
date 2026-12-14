@@ -1,4 +1,4 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
+use crate::Temperature::{Celsius, Fahrenheit, Kelvin};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Temperature {
@@ -9,6 +9,10 @@ pub enum Temperature {
 
 impl Temperature {
     pub fn to_celsius(&self) -> f64 {
-        todo!()
+        match self {
+            Fahrenheit(t) => (t - 32.0) * 5.0 / 9.0,
+            Kelvin(t) => t - 273.15,
+            Celsius(t) => *t,
+        }
     }
 }

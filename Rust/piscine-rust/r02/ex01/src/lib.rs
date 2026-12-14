@@ -1,4 +1,6 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
+use std::f64::consts::PI;
+
+use crate::Shape::{Circle, Rect, Triangle};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Shape {
@@ -9,10 +11,18 @@ pub enum Shape {
 
 impl Shape {
     pub fn area(&self) -> f64 {
-        todo!()
+        match self {
+            Circle(r) => PI * r * r,
+            Rect(w, h) => w * h,
+            Triangle { base, height } => (base * height) / 2.0,
+        }
     }
 
     pub fn name(&self) -> &'static str {
-        todo!()
+        match self {
+            Circle(_r) => "circle",
+            Rect(_w, _h) => "rect",
+            Triangle { base: _, height: _ } => "triangle",
+        }
     }
 }
