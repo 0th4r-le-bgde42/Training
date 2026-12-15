@@ -1,5 +1,14 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 pub fn largest<T: PartialOrd + Copy>(v: &[T]) -> Option<T> {
-    todo!()
+    if v.is_empty() {
+        return None;
+    }
+    let mut max = v[0];
+    for c in v {
+        if c > &max {
+            max = *c;
+        } else {
+            continue;
+        }
+    }
+    Some(max)
 }

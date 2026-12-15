@@ -1,15 +1,18 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 pub struct Excerpt<'a> {
     text: &'a str,
 }
 
 impl<'a> Excerpt<'a> {
     pub fn first_sentence(text: &'a str) -> Excerpt<'a> {
-        todo!()
+        let c = text.find('.');
+        let res = match c {
+            Some(c) => &text[..c + 1],
+            None => text,
+        };
+        Excerpt { text: res }
     }
 
     pub fn part(&self) -> &str {
-        todo!()
+        self.text
     }
 }

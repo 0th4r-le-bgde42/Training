@@ -1,7 +1,4 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 use std::fmt;
-use std::ops::Add;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Point {
@@ -10,3 +7,29 @@ pub struct Point {
 }
 
 // TODO: impl fmt::Display, Add et From<(i32, i32)> pour Point
+
+impl fmt::Display for Point {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+
+impl std::ops::Add for Point {
+    type Output = Point;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Point {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
+        }
+    }
+}
+
+impl From<(i32, i32)> for Point {
+    fn from(value: (i32, i32)) -> Self {
+        Point {
+            x: value.0,
+            y: value.1,
+        }
+    }
+}

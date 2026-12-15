@@ -1,7 +1,12 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 use std::collections::HashMap;
 
 pub fn invert(m: &HashMap<String, i32>) -> HashMap<i32, Vec<String>> {
-    todo!()
+    let mut res: HashMap<i32, Vec<String>> = HashMap::new();
+    for (key, value) in m {
+        res.entry(*value).or_default().push(key.clone());
+    }
+    for val in res.values_mut() {
+        val.sort();
+    }
+    res
 }

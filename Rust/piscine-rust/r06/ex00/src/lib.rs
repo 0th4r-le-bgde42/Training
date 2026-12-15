@@ -1,6 +1,7 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 // Ce code ne compile pas encore. Lis le message du compilateur.
-pub fn longest(a: &str, b: &str) -> &str {
-    todo!()
+pub fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() >= b.len() {
+        return a;
+    }
+    b
 }

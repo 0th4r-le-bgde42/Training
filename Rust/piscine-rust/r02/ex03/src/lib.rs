@@ -1,4 +1,4 @@
-use std::{thread::sleep, time::Duration};
+// use std::{thread::sleep, time::Duration};
 
 use crate::TrafficLight::{Green, Red, Yellow};
 
@@ -35,19 +35,19 @@ impl TrafficLight {
     }
 }
 
-fn main() {
-    let mut light = TrafficLight::Green;
-    let reset = "\x1b[0m";
-    let mut i = 0;
-    while i < 9 {
-        let mut remain = light.duration_secs();
-        println!("{}{:?}{}", light.color(), light, reset);
-        while remain != 0 {
-            println!("remaining time: {}{:?}{}", light.color(), remain, reset);
-            sleep(Duration::from_secs(1));
-            remain -= 1;
-        }
-        light = light.next();
-        i += 1;
-    }
-}
+// fn main() {
+//     let mut light = TrafficLight::Green;
+//     let reset = "\x1b[0m";
+//     let mut i = 0;
+//     while i < 9 {
+//         let mut remain = light.duration_secs();
+//         println!("{}{:?}{}", light.color(), light, reset);
+//         while remain != 0 {
+//             println!("remaining time: {}{:?}{}", light.color(), remain, reset);
+//             sleep(Duration::from_secs(1));
+//             remain -= 1;
+//         }
+//         light = light.next();
+//         i += 1;
+//     }
+// }
