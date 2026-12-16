@@ -1,15 +1,18 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 use std::rc::Rc;
 
 pub fn share(s: &Rc<String>) -> Rc<String> {
-    todo!()
+    Rc::clone(s)
 }
 
 pub fn count(s: &Rc<String>) -> usize {
-    todo!()
+    Rc::strong_count(s)
 }
 
 pub fn clones(s: &Rc<String>, n: usize) -> Vec<Rc<String>> {
-    todo!()
+    // let mut v = Vec::new();
+    // for _ in 0..n {
+    //     v.push(Rc::clone(s));
+    // }
+    // v
+    vec![Rc::clone(s); n]
 }

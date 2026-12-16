@@ -10,7 +10,7 @@ impl<T> Stack<T> {
     }
 
     pub fn push(&mut self, item: T) {
-        todo!()
+        Vec::push(&mut self, item);
     }
 
     pub fn pop(&mut self) -> Option<T> {

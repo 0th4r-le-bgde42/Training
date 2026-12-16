@@ -1,5 +1,3 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 #[derive(Debug, PartialEq)]
 pub enum List {
     Cons(i32, Box<List>),
@@ -8,18 +6,34 @@ pub enum List {
 
 impl List {
     pub fn from_slice(v: &[i32]) -> List {
-        todo!()
+        match v.split_first() {
+            None => List::Nil,
+            Some((premier, reste)) => List::Cons(*premier, Box::new(List::from_slice(reste))),
+        }
     }
 
     pub fn sum(&self) -> i32 {
-        todo!()
+        match self {
+            List::Nil => 0,
+            List::Cons(val, rest) => *val + rest.sum(),
+        }
     }
 
     pub fn len(&self) -> usize {
-        todo!()
+        match self {
+            List::Nil => 0,
+            List::Cons(_, rest) => 1 + rest.len(),
+        }
     }
 
     pub fn push_front(self, x: i32) -> List {
-        todo!()
+        List::Cons(x, Box::new(self))
+    }
+
+    pub fn is_empty(&self) -> bool {
+        match self {
+            List::Nil => true,
+            List::Cons(_, _) => false,
+        }
     }
 }
