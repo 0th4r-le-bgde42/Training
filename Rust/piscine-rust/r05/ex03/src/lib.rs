@@ -1,4 +1,4 @@
-use std::{thread::sleep, time::Duration};
+// use std::{thread::sleep, time::Duration};
 
 pub struct Countdown(pub u32);
 
@@ -19,11 +19,11 @@ impl Iterator for Countdown {
 }
 
 
-fn main() {
-    let c = Countdown(3);
+// fn main() {
+//     let c = Countdown(3);
 
-    for val in c {
-        println!("{val}");
-        sleep(Duration::from_secs(1));
-    }
-}
+//     for val in c {
+//         println!("{val}");
+//         sleep(Duration::from_secs(1));
+//     }
+// }
