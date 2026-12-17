@@ -1,5 +1,3 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 #[derive(Debug, PartialEq, Eq)]
 pub struct Config {
     pub pattern: String,
@@ -10,12 +8,37 @@ pub struct Config {
 
 impl Config {
     pub fn parse(args: &[String]) -> Result<Config, String> {
-        todo!()
+        let mut ignore = false;
+        let mut line = false;
+        let mut pos: Vec<&String> = Vec::new();
+
+        for arg in args {
+            match arg.as_str() {
+                "-i" => ignore = true,
+                "-n" => line = true,
+                s if s.starts_with('-') => return Err(format!("option inconnue: {s}")),
+                _ => pos.push(arg),
+            }
+        }
+        if pos.len() != 2 {
+            return Err("expected 2 arguments (pattern and path)".to_string());
+        }
+        Ok(Config { pattern: pos[0].to_string(), path: pos[1].to_string(), ignore_case: ignore, line_numbers: line })
     }
 }
 
 pub fn search(content: &str, config: &Config) -> Vec<String> {
-    todo!()
+    let mut res:Vec<String> = Vec::new();
+    for (i, line) in content.lines().enumerate() {
+        if line.to_lowercase().contains(&config.pattern) {
+            if config.line_numbers {
+                res.push(format!("{}:{}", i + 1, line));
+            } else {
+                res.push(format!("{}", line));
+            }
+        }
+    }
+    res
 }
 
 pub fn run(config: &Config) -> Result<usize, String> {
