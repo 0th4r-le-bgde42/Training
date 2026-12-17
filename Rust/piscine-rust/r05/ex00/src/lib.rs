@@ -2,7 +2,6 @@ pub trait Animal {
     fn name(&self) -> String;
     fn sound(&self) -> String;
     fn speak(&self) -> String;
-    // TODO: ajoute `speak` avec une implémentation par défaut
 }
 
 pub struct Dog;
@@ -11,7 +10,6 @@ pub struct Parrot {
     pub phrase: String,
 }
 
-// TODO: impl Animal for Dog, Cat, Parrot
 impl Animal for Dog {
     fn name(&self) -> String {
         "Dog".to_string()

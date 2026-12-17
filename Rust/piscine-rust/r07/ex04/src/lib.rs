@@ -1,31 +1,37 @@
-#![allow(unused_variables, unused_imports, dead_code)] // SUPPRIME CETTE LIGNE avant de rendre (check.sh la refuse)
-
 pub struct Stack<T> {
     items: Vec<T>,
 }
 
 impl<T> Stack<T> {
     pub fn new() -> Self {
-        todo!()
+        Stack { items: Vec::new() }
     }
 
     pub fn push(&mut self, item: T) {
-        Vec::push(&mut self, item);
+        // Vec::push(&mut self.items, item);
+        self.items.push(item);
     }
 
     pub fn pop(&mut self) -> Option<T> {
-        todo!()
+        // Vec::pop(&mut self.items)
+        self.items.pop()
     }
 
     pub fn peek(&self) -> Option<&T> {
-        todo!()
+        self.items.last()
     }
 
     pub fn len(&self) -> usize {
-        todo!()
+        self.items.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        todo!()
+        self.items.is_empty()
+    }
+}
+
+impl<T> Default for Stack<T> {
+    fn default() -> Self {
+        Self::new()
     }
 }
