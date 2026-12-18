@@ -13,15 +13,11 @@ fn main() {
         }
     };
 
-    match run(&config) {
-        Ok(n) => {
-            if n == 0 {
-                exit(1)
-            }
-        }
-        Err(msg) => {
-            eprintln!("Error: {msg}");
-            exit(2)
-        }
+    let report = run(&config);
+    if report.errors > 0 {
+        exit(2)
+    }
+    if report.selected == 0 {
+        exit(1)
     }
 }
