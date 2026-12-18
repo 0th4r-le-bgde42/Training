@@ -6,7 +6,7 @@ cd "$(dirname "$0")" || exit 1
 
 targets=()
 if [ $# -eq 0 ]; then
-  targets=(r0[0-8]/ex* r09/minigrep)
+  targets=(r0[0-8]/ex* r09/minigrep bonus/*)
 else
   for a in "$@"; do
     a="${a%/}"
